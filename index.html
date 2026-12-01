@@ -8,35 +8,48 @@
   <style>
     :root { color-scheme: dark; --pink: #ff9acb; --cream: #fff3e8; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream); font-family: Georgia, "Times New Roman", serif; background: radial-gradient(ellipse at 50% 110%, #63354f 0, transparent 48%), radial-gradient(ellipse at 10% 10%, #332045 0, transparent 42%), #180f25; }
+    body { margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream); font-family: Georgia, "Times New Roman", serif; background: radial-gradient(ellipse at 50% 110%, #63354f 0, transparent 55%), linear-gradient(145deg, #180f25 0%, #24142e 48%, #3a1d38 100%); }
     button { font: inherit; }
     #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 7; pointer-events: none; }
     #petals { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
-    .stars, .stars::before, .stars::after { position: fixed; inset: 0; content: ""; pointer-events: none; background-image: radial-gradient(2px 2px at 12% 20%, #fff8df 55%, transparent), radial-gradient(1px 1px at 70% 12%, #fff 55%, transparent), radial-gradient(2px 2px at 88% 40%, #ffd5e8 55%, transparent), radial-gradient(1px 1px at 34% 64%, #fff 55%, transparent), radial-gradient(2px 2px at 62% 83%, #fff0cc 55%, transparent), radial-gradient(1px 1px at 20% 85%, #fff 55%, transparent); opacity: .7; animation: twinkle 5s ease-in-out infinite alternate; }
+    .stars, .stars::before, .stars::after { position: fixed; inset: 0; content: ""; pointer-events: none; background-image: radial-gradient(2px 2px at 12% 20%, #fff8df 55%, transparent), radial-gradient(2px 2px at 73% 18%, #ffd6ea 55%, transparent), radial-gradient(1.5px 1.5px at 44% 8%, #fff 55%, transparent), radial-gradient(2px 2px at 88% 62%, #ffe0ef 55%, transparent), radial-gradient(1.5px 1.5px at 28% 74%, #fff 55%, transparent), radial-gradient(2px 2px at 58% 44%, #ffd9ed 55%, transparent); animation: twinkle 5s ease-in-out infinite alternate; }
     .stars::before { transform: translate(22px, 30px) scale(1.2); opacity: .45; animation-delay: -2s; }
     .stars::after { transform: translate(-18px, 12px) scale(.8); opacity: .55; animation-delay: -3s; }
     @keyframes twinkle { to { opacity: .25; } }
-    main { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; position: relative; z-index: 1; }
+
+    .candles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    .candle { position: absolute; bottom: -12px; width: 34px; height: 118px; border-radius: 7px 7px 3px 3px; background: repeating-linear-gradient(135deg, #f8a8ca 0 10px, #fff0f6 10px 20px); box-shadow: inset -7px 0 10px #b75c82aa, 0 10px 28px #0006; opacity: .78; }
+    .candle::before { content: ""; position: absolute; left: 50%; top: -38px; width: 12px; height: 34px; transform: translateX(-50%); border-radius: 70% 30% 55% 45%; background: radial-gradient(circle at 50% 75%, #fffbd1 0 18%, #ffd166 20% 45%, #ff8a55 48% 67%, transparent 70%); filter: drop-shadow(0 0 8px #ffaf62); transform-origin: 50% 100%; animation: flicker 1.1s ease-in-out infinite alternate; }
+    .candle::after { content: ""; position: absolute; left: 50%; top: -7px; width: 3px; height: 9px; transform: translateX(-50%); border-radius: 3px; background: #2b1a20; }
+    .candle:nth-child(1) { left: 4%; height: 132px; transform: rotate(-3deg); }
+    .candle:nth-child(2) { left: 13%; height: 92px; transform: rotate(4deg); opacity: .58; }
+    .candle:nth-child(3) { right: 12%; height: 104px; transform: rotate(-4deg); opacity: .62; }
+    .candle:nth-child(4) { right: 3%; height: 138px; transform: rotate(3deg); }
+    .candle:nth-child(5) { left: 22%; height: 74px; transform: rotate(-2deg); opacity: .42; }
+    .candle:nth-child(6) { right: 22%; height: 76px; transform: rotate(3deg); opacity: .45; }
+    @keyframes flicker { 0% { transform: translateX(-50%) rotate(-3deg) scale(.92, 1); } 100% { transform: translateX(-50%) rotate(4deg) scale(1.08, .94); } }
+
+    main { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; position: relative; z-index: 4; }
     .scene { width: min(100%, 680px); text-align: center; }
     .eyebrow { color: #f5bdd8; text-transform: uppercase; letter-spacing: .24em; font: 11px/1.5 system-ui, sans-serif; }
     h1 { margin: 12px 0; font-size: clamp(2.4rem, 9vw, 5rem); line-height: .98; font-weight: 400; }
     .intro { color: #e7d4e5; font-size: 1.05rem; line-height: 1.7; max-width: 430px; margin: 18px auto 26px; }
     .gift-button { border: 0; background: none; color: inherit; cursor: pointer; display: grid; justify-items: center; gap: 18px; margin: 0 auto; padding: 10px 24px; -webkit-tap-highlight-color: transparent; }
     .gift-button:focus-visible { outline: 2px solid var(--pink); outline-offset: 7px; border-radius: 20px; }
-    .envelope { width: min(72vw, 270px); aspect-ratio: 1.35; position: relative; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(145deg, #f8b8d5, #ce75a6); box-shadow: 0 20px 70px #08040caa, 0 0 45px #ff9acb33; transition: transform .35s ease, filter .35s ease; }
+    .envelope { width: min(72vw, 270px); aspect-ratio: 1.35; position: relative; display: grid; place-items: center; border-radius: 12px; background: linear-gradient(145deg, #f8b8d5, #ce75a6); box-shadow: 0 24px 55px #09030dcc, inset 0 1px #ffe4f1; transition: transform .35s ease, filter .35s ease; }
     .gift-button:hover .envelope { transform: translateY(-7px) rotate(-1deg); filter: brightness(1.08); }
-    .envelope::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(145deg, transparent 49.5%, #b85b90 50%), linear-gradient(215deg, transparent 49.5%, #dc8cb4 50%); clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
-    .envelope::after { content: ""; position: absolute; width: 0; height: 0; top: 0; left: 0; border-left: calc(min(72vw, 270px) / 2) solid transparent; border-right: calc(min(72vw, 270px) / 2) solid transparent; border-top: 105px solid #f6a9ca; filter: drop-shadow(0 3px 4px #69335344); }
-    .seal { z-index: 2; width: 57px; height: 57px; border-radius: 50%; display: grid; place-items: center; color: #fff5ec; background: radial-gradient(circle at 35% 30%, #ffbad8, #a43e70); box-shadow: 0 5px 16px #62264577; font-size: 24px; animation: sealGlow 2s ease-in-out infinite; }
+    .envelope::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(145deg, transparent 49.5%, #b85b90 50%), linear-gradient(215deg, transparent 49.5%, #b85b90 50%); }
+    .envelope::after { content: ""; position: absolute; width: 0; height: 0; top: 0; left: 0; border-left: calc(min(72vw, 270px) / 2) solid transparent; border-right: calc(min(72vw, 270px) / 2) solid transparent; border-top: calc(min(72vw, 270px) * .34) solid #f8c8de; filter: drop-shadow(0 4px 3px #9c476e55); }
+    .seal { z-index: 2; width: 57px; height: 57px; border-radius: 50%; display: grid; place-items: center; color: #fff5ec; background: radial-gradient(circle at 35% 30%, #ffbad8, #a43e70); box-shadow: 0 5px 18px #9c3c68, inset 0 1px #ffddec; font-size: 24px; animation: sealGlow 2s ease-in-out infinite; }
     @keyframes sealGlow { 50% { box-shadow: 0 5px 22px #ff9acbaa; transform: scale(1.05); } }
     .tap-hint { font: 13px/1.5 system-ui, sans-serif; color: #f7c8df; letter-spacing: .04em; }
     .letter { display: none; opacity: 0; transform: translateY(14px); }
     .opened .gift-button { display: none; }
     .opened .letter { display: block; animation: arrive .8s .2s forwards; }
     @keyframes arrive { to { opacity: 1; transform: translateY(0); } }
-    .letter-card { margin: 25px auto 0; padding: clamp(24px, 7vw, 46px); max-width: 570px; border: 1px solid #f5bdd833; border-radius: 24px; background: linear-gradient(145deg, #ffffff0d, #ffffff05); box-shadow: 0 25px 80px #09050e66; backdrop-filter: blur(8px); }
+    .letter-card { margin: 25px auto 0; padding: clamp(24px, 7vw, 46px); max-width: 570px; border: 1px solid #f5bdd833; border-radius: 24px; background: linear-gradient(145deg, #ffffff0d, #ffffff05); backdrop-filter: blur(12px); box-shadow: 0 25px 70px #09030d99; }
     .letter-card h2 { color: #ffd1e5; font-size: clamp(2rem, 7vw, 3.6rem); font-weight: 400; margin: 12px 0 16px; }
-    .message { max-height: min(52vh, 520px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #d68cb1 transparent; font-size: clamp(1rem, 2.8vw, 1.12rem); line-height: 1.75; text-align: left; color: #f5e8f1; margin: 0 auto 25px; }
+    .message { max-height: min(52vh, 520px); overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: #d68cb1 transparent; font-size: clamp(1rem, 2.8vw, 1.12rem); line-height: 1.75; color: #ead8e6; }
     .message::-webkit-scrollbar { width: 5px; }
     .message::-webkit-scrollbar-thumb { background: #d68cb1; border-radius: 20px; }
     .countdown-label { margin: 24px 0 12px; color: #f3bdd8; text-transform: uppercase; letter-spacing: .18em; font: 11px/1.5 system-ui, sans-serif; }
@@ -48,6 +61,7 @@
     .tiny-note { margin: 23px 0 0; color: #bcaabd; font: 11px/1.6 system-ui, sans-serif; }
     .heart { color: var(--pink); display: inline-block; animation: heartbeat 1.5s ease-in-out infinite; }
     @keyframes heartbeat { 50% { transform: scale(1.25); } }
+    @media (max-width: 560px) { .candle { width: 24px; opacity: .52; } .candle:nth-child(2), .candle:nth-child(5), .candle:nth-child(6) { display: none; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
   </style>
 </head>
@@ -55,6 +69,10 @@
   <canvas id="petals" aria-hidden="true"></canvas>
   <canvas id="fireworks" aria-hidden="true"></canvas>
   <div class="stars" aria-hidden="true"></div>
+  <div class="candles" aria-hidden="true">
+    <span class="candle"></span><span class="candle"></span><span class="candle"></span>
+    <span class="candle"></span><span class="candle"></span><span class="candle"></span>
+  </div>
   <main>
     <section class="scene" id="scene" aria-live="polite">
       <div class="eyebrow">A tiny universe, made just for you</div>
@@ -70,10 +88,10 @@
           <h2>Happy Birthday, Nidi!</h2>
           <p class="message">
             today is the best day of my lifee because its your birthday and im very happy about it because on (02/12) 🫀🫂<br><br>
-            allah ne apko meri life mai likha unhe pata tha ki mai apke bagair kuch b nhi hu aur unhu ne apko meri qismat mai likh diya i can't express in words how much i miss you always i can't express how much iloveyou i can't express how muh you are important to me im very glad that you entered in my life and the way you make me myself again after those years i get to meet myself again and i can't thank you beacuse i don't words to make you understand what have you done to me you make me beleive when someone truly loves yu it heals you from every phase of your life and thats what you did when you came into my life i can't ever forget that day (04/04) 🩷🫶🏻 that day you came into my life first time and after that my whole life changed i start praying just for you to be mine and i literally can't thanks allah that he gave me you but now he gave you to me i will make sure that i will never let you cry i will make ure that i will never make you feel insure i will make sure that you will never regret on our relationship i will amke sure that you always pray to god that we will be together for the rest of our life and may allah protects us from evil eyes and we should never give up on each other may allah make our bond the strongest and happiest i can't wait to spent more years with you and make memories funny,cute,romantic,inetresting,some little cute choas and i will make sure i will support in every kind of phase where life puts us if your family will not support you i will make sure that i will suport you that time<br><br>
-            NADIA you are my jaan , my sukoon , my everything ,my moon ,my princess ,the owner of heart , i will make sure that you never forget your this birthday i will make this birthday special for you and remember you are the only which in my heart you are the only girl whom which i want to spend the whole life its you are no one now... i have mentioned you in my tahajjud and you thnik you don't matter to me i love you more than anything my love...you are my utmost happiness of mine and you will be always don't ever think ever that you are burden on me or you make angry or irritated no you don't ilovethese when you did this to me cause i want yu to yourself not a person with filters and thats the thing i like in you the most you are loyal, understading, cute ,aur mujse pyaar krti ho hadd se zyda and you beleive in me always when everybody told me i can't do it you believe in me and told me ye i can do it thats why be with me always<br><br>
+            allah ne apko meri life mai likha unhe pata tha ki mai apke bagair kuch b nhi hu aur unhu ne apko meri qismat mai likh diya i can't express in words how much i miss you always i can't [...]<br><br>
+            NADIA you are my jaan , my sukoon , my everything ,my moon ,my princess ,the owner of heart , i will make sure that you never forget your this birthday i will make this birthday special<br><br>
             <strong>(HAPPIEST BIRTHDAY MY BACHA)</strong><br>
-            enjoy your day and wish you the happy life ahead with me and may allah gives you whatever you want in life andmake you away and protected from evil eyes once again<br><br>
+            enjoy your day and wish you the happy life ahead with me and may allah gives you whatever you want in life and make you away and protected from evil eyes once again<br><br>
             <strong>(HAPPY BIRTHDAY NIDI)</strong><br>
             ILOVEYOU SOOO MUCHH 🫀😭🍁 <span class="heart">♥</span>
           </p>
@@ -94,106 +112,22 @@
     const petalsCanvas = document.getElementById("petals");
     const petalsCtx = petalsCanvas.getContext("2d");
     let petals = [];
-
-    function sizeCanvas(canvas, ctx) {
-      const ratio = window.devicePixelRatio || 1;
-      canvas.width = window.innerWidth * ratio;
-      canvas.height = window.innerHeight * ratio;
-      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    }
-
-    function createPetal() {
-      const colors = ["#ffb4d2", "#ffd1e6", "#f5a8c7", "#fff0f6", "#d9a0cc", "#ffc9ad"];
-      return { x: Math.random() * window.innerWidth, y: -30 - Math.random() * window.innerHeight * .25, size: 5 + Math.random() * 9, speed: .55 + Math.random() * 1.35, drift: (Math.random() - .5) * 1.1, spin: Math.random() * Math.PI * 2, spinSpeed: (Math.random() - .5) * .08, color: colors[Math.floor(Math.random() * colors.length)], opacity: .55 + Math.random() * .45 };
-    }
-
-    function animatePetals() {
-      petalsCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      if (petals.length < 34) petals.push(createPetal());
-      petals = petals.filter(p => p.y < window.innerHeight + 40);
-      for (const p of petals) {
-        p.y += p.speed; p.x += p.drift + Math.sin(p.y * .012) * .35; p.spin += p.spinSpeed;
-        petalsCtx.save(); petalsCtx.translate(p.x, p.y); petalsCtx.rotate(p.spin); petalsCtx.globalAlpha = p.opacity;
-        petalsCtx.fillStyle = p.color;
-        petalsCtx.beginPath(); petalsCtx.moveTo(0, -p.size); petalsCtx.bezierCurveTo(p.size, -p.size * .6, p.size * .85, p.size * .7, 0, p.size); petalsCtx.bezierCurveTo(-p.size * .85, p.size * .7, -p.size, -p.size * .6, 0, -p.size); petalsCtx.fill();
-        petalsCtx.restore();
-      }
-      requestAnimationFrame(animatePetals);
-    }
-
+    function sizeCanvas(canvas, ctx) { const ratio = window.devicePixelRatio || 1; canvas.width = window.innerWidth * ratio; canvas.height = window.innerHeight * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0); }
+    function createPetal() { const colors = ["#ffb4d2", "#ffd1e6", "#f5a8c7", "#fff0f6", "#d9a0cc", "#ffc9ad"]; return { x: Math.random() * window.innerWidth, y: -30 - Math.random() * window.innerHeight * .25, size: 5 + Math.random() * 9, speed: .55 + Math.random() * 1.35, drift: (Math.random() - .5) * .7, spin: Math.random() * Math.PI * 2, spinSpeed: (Math.random() - .5) * .08, opacity: .42 + Math.random() * .5, color: colors[Math.floor(Math.random() * colors.length)] }; }
+    function animatePetals() { petalsCtx.clearRect(0, 0, window.innerWidth, window.innerHeight); if (petals.length < 34) petals.push(createPetal()); petals = petals.filter(p => p.y < window.innerHeight + 40); for (const p of petals) { p.y += p.speed; p.x += p.drift + Math.sin(p.y * .012) * .35; p.spin += p.spinSpeed; petalsCtx.save(); petalsCtx.translate(p.x, p.y); petalsCtx.rotate(p.spin); petalsCtx.globalAlpha = p.opacity; petalsCtx.fillStyle = p.color; petalsCtx.beginPath(); petalsCtx.moveTo(0, -p.size); petalsCtx.bezierCurveTo(p.size, -p.size * .6, p.size * .85, p.size * .7, 0, p.size); petalsCtx.bezierCurveTo(-p.size * .85, p.size * .7, -p.size, -p.size * .6, 0, -p.size); petalsCtx.fill(); petalsCtx.restore(); } requestAnimationFrame(animatePetals); }
     const canvas = document.getElementById("fireworks");
     const ctx = canvas.getContext("2d");
-    let particles = [];
-    let animationRunning = false;
-    let celebrationTimer;
-    let celebrationUntil = 0;
-
-    function resizeCanvas() {
-      sizeCanvas(petalsCanvas, petalsCtx);
-      sizeCanvas(canvas, ctx);
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
-
-    function burst(x, y) {
-      const colors = ["#ff9acb", "#fff3e8", "#ffd166", "#c8a7ff", "#ff6b8a", "#8ef6d4"];
-      for (let i = 0; i < 85; i++) {
-        const angle = (Math.PI * 2 * i / 85) + (Math.random() - .5) * .12;
-        const speed = 1.7 + Math.random() * 5.2;
-        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 75 + Math.random() * 45, color: colors[Math.floor(Math.random() * colors.length)], size: 2 + Math.random() * 2.8 });
-      }
-    }
-
-    function animateFireworks() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) {
-        p.x += p.vx; p.y += p.vy; p.vy += .025; p.vx *= .992; p.life--;
-        ctx.globalAlpha = Math.min(1, p.life / 24); ctx.fillStyle = p.color;
-        ctx.shadowBlur = 12; ctx.shadowColor = p.color;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-      if (particles.length || Date.now() < celebrationUntil) requestAnimationFrame(animateFireworks); else animationRunning = false;
-    }
-
-    function startCelebration(duration = 5000) {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      celebrationUntil = Math.max(celebrationUntil, Date.now() + duration);
-      if (celebrationTimer) return;
-      const launch = () => {
-        const w = window.innerWidth, h = window.innerHeight;
-        burst(w * (.12 + Math.random() * .76), h * (.12 + Math.random() * .42));
-        if (!animationRunning) { animationRunning = true; requestAnimationFrame(animateFireworks); }
-        if (Date.now() < celebrationUntil) celebrationTimer = setTimeout(launch, 480); else celebrationTimer = null;
-      };
-      launch();
-    }
-
+    let particles = [], animationRunning = false, celebrationTimer, celebrationUntil = 0;
+    function resizeCanvas() { sizeCanvas(petalsCanvas, petalsCtx); sizeCanvas(canvas, ctx); }
+    window.addEventListener("resize", resizeCanvas); resizeCanvas();
+    function burst(x, y) { const colors = ["#ff9acb", "#fff3e8", "#ffd166", "#c8a7ff", "#ff6b8a", "#8ef6d4"]; for (let i = 0; i < 85; i++) { const angle = (Math.PI * 2 * i / 85) + (Math.random() - .5) * .12, speed = 1.7 + Math.random() * 5.2; particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 75 + Math.random() * 45, color: colors[Math.floor(Math.random() * colors.length)], size: 2 + Math.random() * 2.2 }); } }
+    function animateFireworks() { ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); particles = particles.filter(p => p.life > 0); for (const p of particles) { p.x += p.vx; p.y += p.vy; p.vy += .025; p.vx *= .992; p.life--; ctx.globalAlpha = Math.min(1, p.life / 24); ctx.fillStyle = p.color; ctx.shadowBlur = 12; ctx.shadowColor = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); } ctx.globalAlpha = 1; ctx.shadowBlur = 0; if (particles.length || Date.now() < celebrationUntil) requestAnimationFrame(animateFireworks); else animationRunning = false; }
+    function startCelebration(duration = 5000) { if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return; celebrationUntil = Math.max(celebrationUntil, Date.now() + duration); if (celebrationTimer) return; const launch = () => { const w = window.innerWidth, h = window.innerHeight; burst(w * (.12 + Math.random() * .76), h * (.12 + Math.random() * .42)); if (!animationRunning) { animationRunning = true; requestAnimationFrame(animateFireworks); } if (Date.now() < celebrationUntil) celebrationTimer = setTimeout(launch, 480); else celebrationTimer = null; }; launch(); }
     window.addEventListener("load", () => { startCelebration(5000); animatePetals(); });
-
-    document.getElementById("openButton").addEventListener("click", () => {
-      document.getElementById("scene").classList.add("opened");
-      startCelebration(3500);
-      for (let i = 0; i < 18; i++) petals.push(createPetal());
-    });
-
-    const birthday = new Date(2026, 11, 2, 0, 0, 0);
-    const pad = number => String(number).padStart(2, "0");
-    function updateCountdown() {
-      const remaining = birthday.getTime() - Date.now();
-      if (remaining <= 0) {
-        document.getElementById("countdownLabel").textContent = "Today is your day—let's celebrate!";
-        document.getElementById("countdown").innerHTML = '<div class="time-box"><strong>♥</strong><span>It\'s your birthday!</span></div>';
-        return;
-      }
-      document.getElementById("days").textContent = pad(Math.floor(remaining / 86400000));
-      document.getElementById("hours").textContent = pad(Math.floor((remaining % 86400000) / 3600000));
-      document.getElementById("minutes").textContent = pad(Math.floor((remaining % 3600000) / 60000));
-      document.getElementById("seconds").textContent = pad(Math.floor((remaining % 60000) / 1000));
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    document.getElementById("openButton").addEventListener("click", () => { document.getElementById("scene").classList.add("opened"); startCelebration(3500); for (let i = 0; i < 18; i++) petals.push(createPetal()); });
+    const birthday = new Date(2026, 11, 2, 0, 0, 0), pad = number => String(number).padStart(2, "0");
+    function updateCountdown() { const remaining = birthday.getTime() - Date.now(); if (remaining <= 0) { document.getElementById("countdownLabel").textContent = "Today is your day—let's celebrate!"; document.getElementById("countdown").innerHTML = '<div class="time-box"><strong>♥</strong><span>It\'s your birthday!</span></div>'; return; } document.getElementById("days").textContent = pad(Math.floor(remaining / 86400000)); document.getElementById("hours").textContent = pad(Math.floor((remaining % 86400000) / 3600000)); document.getElementById("minutes").textContent = pad(Math.floor((remaining % 3600000) / 60000)); document.getElementById("seconds").textContent = pad(Math.floor((remaining % 60000) / 1000)); }
+    updateCountdown(); setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
